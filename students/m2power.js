@@ -144,6 +144,70 @@ if(window.innerWidth>= 700 && window.innerWidth<= 1000){
 
 
 // // GRADE CALCULATOR FOR S1
+// S1 grade calculator for the M2 Power module IDs.
+(() => {
+  const moduleDefinitions = [
+    { id: 'power', inputs: ['powerc', 'powere'] },
+    { id: 'prot', inputs: ['protc', 'prote'] },
+    { id: 'ipn', inputs: ['ipnc', 'ipne'] },
+    { id: 'mic', inputs: ['micc', 'mice'] },
+    { id: 'comms', inputs: ['comms'] },
+    { id: 'lean', inputs: ['lean'] }
+  ];
+  const modules = moduleDefinitions.map(({ id, inputs }) => ({
+    inputs: inputs.map(inputId => document.getElementById(inputId)),
+    average: document.getElementById(id + 'avg'),
+    coefficient: document.getElementById(id + 'coeff')
+  }));
+  const labs = ['miclab', 'ipnlab', 'protlab', 'powersyslab'].map(id => ({
+    input: document.getElementById(id),
+    average: document.getElementById(id + 'avg'),
+    coefficient: document.getElementById(id + 'coeff')
+  }));
+  const total = document.getElementById('s1avg');
+  const invalid = document.getElementById('invalid');
+
+  if (!total || modules.some(m => m.inputs.some(input => !input) || !m.average || !m.coefficient) ||
+      labs.some(l => !l.input || !l.average || !l.coefficient)) return;
+
+  function update() {
+    let weighted = 0;
+    let coefficientSum = 0;
+    let hasInvalidGrade = false;
+
+    modules.forEach(module => {
+      const grades = module.inputs.map(input => Number(input.value));
+      const grade = module.inputs.length === 2
+        ? Number(calcAvg(grades[0], grades[1]))
+        : (module.inputs[0].value === '' ? 0 : grades[0]);
+      const coefficient = Number(module.coefficient.innerText);
+      module.average.innerText = grade.toFixed(2);
+      weighted += grade * coefficient;
+      coefficientSum += coefficient;
+      hasInvalidGrade ||= module.inputs.some(input => input.value !== '' &&
+        (!Number.isFinite(Number(input.value)) || Number(input.value) < 0 || Number(input.value) > 20));
+    });
+
+    labs.forEach(lab => {
+      const grade = Number(lab.input.value);
+      const coefficient = Number(lab.coefficient.innerText);
+      lab.average.innerText = (Number.isFinite(grade) ? grade : 0).toFixed(2);
+      weighted += (Number.isFinite(grade) ? grade : 0) * coefficient;
+      coefficientSum += coefficient;
+      hasInvalidGrade ||= lab.input.value !== '' &&
+        (!Number.isFinite(grade) || grade < 0 || grade > 20);
+    });
+
+    const result = coefficientSum ? weighted / coefficientSum : 0;
+    total.innerText = result.toFixed(2);
+    total.style.color = result >= 10 ? 'green' : result > 0 ? 'red' : 'black';
+    if (invalid) invalid.style.opacity = hasInvalidGrade ? '1' : '0';
+  }
+
+  [...modules.flatMap(m => m.inputs), ...labs.map(l => l.input)]
+    .forEach(input => input.addEventListener('input', update));
+  update();
+})();
 
 // var ls2control = document.getElementById('ls2c');
 // var ls2exam = document.getElementById('ls2e');
@@ -169,12 +233,12 @@ if(window.innerWidth>= 700 && window.innerWidth<= 1000){
 // var mpexam = document.getElementById('mpe');
 // var mpavg = document.getElementById('mpavg');
 // var mpcoeff = document.getElementById('mpcoeff');
-// var pelab = document.getElementById('pelab');
-// var pelabavg = document.getElementById('pelabavg');
-// var pelabcoeff = document.getElementById('pelabcoeff');
-// var prolab= document.getElementById('prolab');
-// var prolabavg = document.getElementById('prolabavg');
-// var prolabcoeff = document.getElementById('prolabcoeff');
+// var miclab = document.getElementById('miclab');
+// var miclabavg = document.getElementById('miclabavg');
+// var miclabcoeff = document.getElementById('miclabcoeff');
+// var ipnlab = document.getElementById('ipnlab');
+// var ipnlabavg = document.getElementById('ipnlabavg');
+// var ipnlabcoeff = document.getElementById('ipnlabcoeff');
 // var mplab = document.getElementById('mplab');
 // var mplabavg = document.getElementById('mplabavg');
 // var mplabcoeff = document.getElementById('mplabcoeff');

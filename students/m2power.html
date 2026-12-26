@@ -81,13 +81,132 @@
         <div id="invalid" class="invalid">
             You have entered an invalid value ! The grades should be between 0 and 20.
         </div>
-        <div class="s1" id="s1">
-            <p>Coming Soon</p>
-        </div>
+        <table id="s1" class="s1">
+                <thead>
+                <tr>
+                    <td>Modules</td>
+                    <td>Control Mark</td>
+                    <td>Exam Mark</td>
+                    <td>Average</td>
+                    <td>Coefficient</td>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td title="Power Systems">Power Systems</td>
+                        <td><input id="powerc" max="20" class="s1input" type="number"></input></td>
+                        <td><input id="powere" max="20" class="s1input" type="number"></input></td>
+                        <td id="poweravg"></td>
+                        <td id="powercoeff" class="coeff">3</td>
+                    </tr>
+                    <tr>
+                        <td title="Protection Systems">Protection Systems</td>
+                        <td><input id="protc" max="20" class="s1input" type="number"></input></td>
+                        <td><input id="prote" max="20" class="s1input" type="number"></input></td>
+                        <td id="protavg"></td>
+                        <td id="protcoeff" class="coeff">3</td>
+                    </tr>
+                    <tr>
+                        <td title="Industrial Power Networks">Industrial Power Networks</td>
+                        <td><input id="ipnc" max="20" class="s1input" type="number"></input></td>
+                        <td><input id="ipne" max="20" class="s1input" type="number"></input></td>
+                        <td id="ipnavg"></td>
+                        <td id="ipncoeff" class="coeff">2</td>
+                    </tr>
+                    <tr>
+                        <td title="Microcontrollers and Instrumentation">Microcontrollers and Instrumentation</td>
+                        <td><input id="micc" max="20" class="s1input" type="number"></input></td>
+                        <td><input id="mice" max="20" class="s1input" type="number"></input></td>
+                        <td id="micavg"></td>
+                        <td id="miccoeff" class="coeff">2</td>
+                    </tr>
+                    <tr>
+                        <td title="Communication Skills">Communication Skills</td>
+                        <td style="background-color: #a7a7a7;"></td>
+                        <td><input id="comms" max="20" class="s1input" type="number"></input></td>
+                        <td id="commsavg"></td>
+                        <td id="commscoeff" class="coeff">1</td>
+                    </tr>
+                    <tr>
+                        <td title="Lean Startup II">Lean Startup II</td>
+                        <td style="background-color: #a7a7a7;"></td>
+                        <td><input id="lean" max="20" class="s1input" type="number"></input></td>
+                        <td id="leanavg"></td>
+                        <td id="leancoeff" class="coeff">2</td>
+                    </tr>
+                    <tr>
+                        <td title="Power Systems II Lab">Power Systems II Lab</td>
+                        <td style="background-color: #a7a7a7;"></td>
+                        <td><input id="powersyslab" max="20" class="s1input" type="number"></input></td>
+                        <td id="powersyslabavg"></td>
+                        <td id="powersyslabcoeff" class="coeff">1</td>
+                    </tr>
+                    <tr>
+                        <td title="Protection Systems Lab">Protection Systems Lab</td>
+                        <td style="background-color: #a7a7a7;"></td>
+                        <td><input id="protlab" max="20" class="s1input" type="number"></input></td>
+                        <td id="protlabavg"></td>
+                        <td id="protlabcoeff" class="coeff">1</td>
+                    </tr>
+                    <tr>
+                        <td title="Industrial Power Network Lab">Industrial Power Network Lab</td>
+                        <td style="background-color: #a7a7a7;"></td>
+                        <td><input id="ipnlab" max="20" class="s1input" type="number"></input></td>
+                        <td id="ipnlabavg"></td>
+                        <td id="ipnlabcoeff" class="coeff">1</td>
+                    </tr>
+                    <tr>
+                        <td title="Microcontrollers and Instrumentation Lab">Microcontrollers and Instrumentation Lab</td>
+                        <td style="background-color: #a7a7a7;"></td>
+                        <td><input id="miclab" max="20" class="s1input" type="number"></input></td>
+                        <td id="miclabavg"></td>
+                        <td id="miclabcoeff" class="coeff">1</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td>Your S1 Grade:</td>
+                        <td id="s1avg" class="avg"></td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+    
+            </table>
 
-        <div id="s2" class="s2">
-            <p>Coming Soon</p>
-        </div>
+        <table class="s2" id="s2">
+            <thead>
+                <tr>
+                    <td>Modules</td>
+                    <td>Control Mark</td>
+                    <td>Exam Mark</td>
+                    <td>Average</td>
+                    <td>Coefficient</td>
+                </tr>
+            </thead>
+            <tbody>
+
+                <!-- PFE -->
+                <tr>
+                    <td title="Project Final Evaluation">Final Year Project</td>
+                    <td style="background-color:#a7a7a7;"></td>
+                    <td><input id="pfe" max="20" class="s2input" type="number"></td>
+                    <td id="pfeavg"></td>
+                    <td id="pfecoeff" class="coeff">1</td>
+                </tr>
+                
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td>Your S2 Grade:</td>
+                    <td id="s2avg" class="avg"></td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
 
         <div class="upfooter">
 
