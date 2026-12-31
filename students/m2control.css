@@ -416,6 +416,7 @@
 
     table{
         border: 3px solid #f4bb34;
+        width: fit-content;
         max-width: 95vw;
         margin: auto;
         margin-bottom: 20px;

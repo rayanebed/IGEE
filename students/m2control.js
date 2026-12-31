@@ -676,7 +676,24 @@ s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.inne
   })
   
   
-  
+  // S2 Grade Calculator
+
+  var finalproject = document.getElementById('finalproject');
+  var finalprojectavg = document.getElementById('finalprojectavg');
+  var finalprojectcoeff = document.getElementById('finalprojectcoeff');
+  var s2average = document.getElementById('s2avg');
+
+  finalproject.addEventListener('input', function(){
+    finalprojectavg.innerHTML = Number(finalproject.value);
+
+    if(Number(finalproject.value) < 0 || Number(finalproject.value)>20){
+      invalid.style.opacity = '1';
+    }
+    else{
+      invalid.style.opacity = '0';
+    }
+    s2average.innerHTML = Number(finalprojectavg.innerText);
+  })
   
   
   
