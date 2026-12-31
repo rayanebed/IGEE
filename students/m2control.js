@@ -158,24 +158,33 @@ window.addEventListener('scroll', function(){
   var emexam = document.getElementById('eme');
   var emavg = document.getElementById('emavg');
   var emcoeff = document.getElementById('emcoeff');
+  var robcontrol = document.getElementById('robc');
+  var robexam = document.getElementById('robe');
+  var robavg = document.getElementById('robavg');
+  var robcoeff = document.getElementById('robcoeff');
   var cacontrol = document.getElementById('cac');
   var caexam = document.getElementById('cae');
   var caavg = document.getElementById('caavg');
   var cacoeff = document.getElementById('cacoeff');
+  var netlabcontrol = document.getElementById('netlab');
+  var netlabavg = document.getElementById('netlabavg');
+  var netlabcoeff = document.getElementById('netlabcoeff');
   var pecontrol = document.getElementById('pec');
   var peexam = document.getElementById('pee');
   var peavg = document.getElementById('peavg');
   var pecoeff = document.getElementById('pecoeff');
+  var startupexam = document.getElementById('startups');
+  var startupavg = document.getElementById('startupsavg');
+  var startupcoeff = document.getElementById('startupscoeff');
   var pelab = document.getElementById('pelab');
   var pelabavg = document.getElementById('pelabavg');
   var pelabcoeff = document.getElementById('pelabcoeff');
-  var prolab= document.getElementById('prolab');
-  var prolabavg = document.getElementById('prolabavg');
-  var prolabcoeff = document.getElementById('prolabcoeff');
-  var mplabcontrol = document.getElementById('mplabc');
-  var mplabexam = document.getElementById('mplabe');
-  var mplabavg = document.getElementById('mplabavg');
-  var mplabcoeff = document.getElementById('mplabcoeff');
+  var commexam = document.getElementById('com');
+  var commavg = document.getElementById('comavg');
+  var commcoeff = document.getElementById('comcoeff');
+  var roblabcontrol = document.getElementById('roblab');
+  var roblabavg = document.getElementById('roblabavg');
+  var roblabcoeff = document.getElementById('roblabcoeff');
   var s1average = document.getElementById('s1avg');
   
   if (isNaN(Number(s1average.innerText)) || s1average.innerText ==''){
@@ -186,17 +195,12 @@ window.addEventListener('scroll', function(){
   let invalid = document.getElementById('invalid');
   
   
-  let s1coeffs = parseInt(Number(ls2coeff.innerText) + Number(emcoeff.innerText) + Number(cacoeff.innerText) + Number(pecoeff.innerText) + Number(pelabcoeff.innerText) + Number(mplabcoeff.innerText)) ;
-  let s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText) +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(mplabavg.innerText));
+  let s1coeffs = parseInt(Number(ls2coeff.innerText) + Number(emcoeff.innerText) + Number(robcoeff.innerText) + Number(cacoeff.innerText) + Number(pecoeff.innerText) + Number(pelabcoeff.innerText) + Number(roblabcoeff.innerText) + Number(netlabcoeff.innerText) + Number(startupcoeff.innerText) + Number(commcoeff.innerText));
+  let s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText) +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText) );
   ls2control.addEventListener('input', function(){
   
   ls2avg.innerHTML = Number(calcAvg(ls2control.value,ls2exam.value));
-  emavg.innerHTML = Number(calcAvg(emcontrol.value,emexam.value));
-  caavg.innerHTML = Number(calcAvg(cacontrol.value,caexam.value));
-  peavg.innerHTML = Number(calcAvg(pecontrol.value,peexam.value));
-  
-  
-  mplabavg.innerHTML = Number(calcAvg(mplabcontrol.value,mplabexam.value));
+  roblabavg.innerHTML = Number(roblabcontrol.value);
   pelabavg.innerHTML = Number(pelab.value);
   
   if(Number(ls2control.value) < 0 || Number(ls2control.value)>20){
@@ -206,7 +210,7 @@ window.addEventListener('scroll', function(){
     invalid.style.opacity = '0';
   }
   
-  s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText)+ Number(mplabavg.innerText * mplabcoeff.innerText));
+  s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
   if(Number(avg(s1sum,s1coeffs))<10){
     s1average.style.color = 'red';
   }
@@ -225,7 +229,7 @@ window.addEventListener('scroll', function(){
   emavg.innerHTML = Number(calcAvg(emcontrol.value,emexam.value));
   caavg.innerHTML = Number(calcAvg(cacontrol.value,caexam.value));
   peavg.innerHTML = Number(calcAvg(pecontrol.value,peexam.value));
-  mplabavg.innerHTML = Number(calcAvg(mplabcontrol.value,mplabexam.value));
+  roblabavg.innerHTML = Number(roblabcontrol.value);
   pelabavg.innerHTML = Number(pelab.value);
   
   
@@ -237,7 +241,7 @@ window.addEventListener('scroll', function(){
     invalid.style.opacity = '0';
   }
   
-  s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText)+ Number(mplabavg.innerText * mplabcoeff.innerText));
+  s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
   
   if(Number(avg(s1sum,s1coeffs))<10){
     s1average.style.color = 'red';
@@ -252,13 +256,63 @@ window.addEventListener('scroll', function(){
    s1average.innerHTML = Number(avg(s1sum,s1coeffs));
   
   })
+
+  robcontrol.addEventListener('input', function(){
+    robavg.innerHTML = Number(calcAvg(robcontrol.value,robexam.value));
+
+    s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
+
+    if(Number(robcontrol.value) < 0 || Number(robcontrol.value)>20){
+      invalid.style.opacity = '1';
+    }
+    else{
+      invalid.style.opacity = '0';
+    }
+
+    if(Number(avg(s1sum,s1coeffs))<10){
+      s1average.style.color = 'red';
+    }
+    if(Number(avg(s1sum,s1coeffs))>=10){
+      s1average.style.color = 'green';
+    }
+    if(Number(avg(s1sum,s1coeffs))>20 || Number(avg(s1sum,s1coeffs))<=0){
+      s1average.style.color = 'black';
+    }
+
+    s1average.innerHTML = Number(avg(s1sum,s1coeffs));
+  })
+
+  robexam.addEventListener('input', function(){
+    robavg.innerHTML = Number(calcAvg(robcontrol.value,robexam.value));
+
+    s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
+
+    if(Number(robexam.value) < 0 || Number(robexam.value)>20){
+      invalid.style.opacity = '1';
+    }
+    else{
+      invalid.style.opacity = '0';
+    }
+
+    if(Number(avg(s1sum,s1coeffs))<10){
+      s1average.style.color = 'red';
+    }
+    if(Number(avg(s1sum,s1coeffs))>=10){
+      s1average.style.color = 'green';
+    }
+    if(Number(avg(s1sum,s1coeffs))>20 || Number(avg(s1sum,s1coeffs))<=0){
+      s1average.style.color = 'black';
+    }
+
+    s1average.innerHTML = Number(avg(s1sum,s1coeffs));
+  })
   
   emcontrol.addEventListener('input', function(){
   ls2avg.innerHTML = Number(calcAvg(ls2control.value,ls2exam.value));
   emavg.innerHTML = Number(calcAvg(emcontrol.value,emexam.value));
   caavg.innerHTML = Number(calcAvg(cacontrol.value,caexam.value));
   peavg.innerHTML = Number(calcAvg(pecontrol.value,peexam.value));
-  mplabavg.innerHTML = Number(calcAvg(mplabcontrol.value,mplabexam.value));
+  roblabavg.innerHTML = Number(roblabcontrol.value);
   pelabavg.innerHTML = Number(pelab.value);
   
   
@@ -269,7 +323,7 @@ window.addEventListener('scroll', function(){
     invalid.style.opacity = '0';
   }
   
-  s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText)+ Number(mplabavg.innerText * mplabcoeff.innerText));
+s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
   
   
   if(Number(avg(s1sum,s1coeffs))<10){
@@ -296,7 +350,7 @@ window.addEventListener('scroll', function(){
   peavg.innerHTML = Number(calcAvg(pecontrol.value,peexam.value));
   
   
-  mplabavg.innerHTML = Number(calcAvg(mplabcontrol.value,mplabexam.value));
+  roblabavg.innerHTML = Number(roblabcontrol.value);
   pelabavg.innerHTML = Number(pelab.value);
   
   
@@ -307,7 +361,7 @@ window.addEventListener('scroll', function(){
     invalid.style.opacity = '0';
   }
   
-  s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText)+ Number(mplabavg.innerText * mplabcoeff.innerText));
+s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
   
   
   if(Number(avg(s1sum,s1coeffs))<10){
@@ -332,11 +386,11 @@ window.addEventListener('scroll', function(){
   peavg.innerHTML = Number(calcAvg(pecontrol.value,peexam.value));
   
   
-  mplabavg.innerHTML = Number(calcAvg(mplabcontrol.value,mplabexam.value));
+  roblabavg.innerHTML = Number(roblabcontrol.value);
   pelabavg.innerHTML = Number(pelab.value);
   
   
-  s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText)+ Number(mplabavg.innerText * mplabcoeff.innerText));
+s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
   
   
   if(Number(cacontrol.value) < 0 || Number(cacontrol.value)>20){
@@ -368,7 +422,7 @@ window.addEventListener('scroll', function(){
   peavg.innerHTML = Number(calcAvg(pecontrol.value,peexam.value));
   
   
-  mplabavg.innerHTML = Number(calcAvg(mplabcontrol.value,mplabexam.value));
+  roblabavg.innerHTML = Number(roblabcontrol.value);
   pelabavg.innerHTML = Number(pelab.value);
   
   
@@ -379,7 +433,7 @@ window.addEventListener('scroll', function(){
     invalid.style.opacity = '0';
   }
   
-  s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText)+ Number(mplabavg.innerText * mplabcoeff.innerText));
+s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
   
   
   if(Number(avg(s1sum,s1coeffs))<10){
@@ -405,7 +459,7 @@ window.addEventListener('scroll', function(){
   peavg.innerHTML = Number(calcAvg(pecontrol.value,peexam.value));
   
   
-  mplabavg.innerHTML = Number(calcAvg(mplabcontrol.value,mplabexam.value));
+  roblabavg.innerHTML = Number(roblabcontrol.value);
   pelabavg.innerHTML = Number(pelab.value);
   
   
@@ -416,7 +470,7 @@ window.addEventListener('scroll', function(){
     invalid.style.opacity = '0';
   }
   
-  s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText)+ Number(mplabavg.innerText * mplabcoeff.innerText));
+s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
   
   
   if(Number(avg(s1sum,s1coeffs))<10){
@@ -443,7 +497,7 @@ window.addEventListener('scroll', function(){
   peavg.innerHTML = Number(calcAvg(pecontrol.value,peexam.value));
   
   
-  mplabavg.innerHTML = Number(calcAvg(mplabcontrol.value,mplabexam.value));
+  roblabavg.innerHTML = Number(roblabcontrol.value);
   pelabavg.innerHTML = Number(pelab.value);
   
   
@@ -454,7 +508,7 @@ window.addEventListener('scroll', function(){
     invalid.style.opacity = '0';
   }
   
-  s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText)+ Number(mplabavg.innerText * mplabcoeff.innerText));
+s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
   
   
   if(Number(avg(s1sum,s1coeffs))<10){
@@ -474,96 +528,36 @@ window.addEventListener('scroll', function(){
   })
   
   
-  
-  pelab.addEventListener('input', function(){
-  ls2avg.innerHTML = Number(calcAvg(ls2control.value,ls2exam.value));
-  emavg.innerHTML = Number(calcAvg(emcontrol.value,emexam.value));
-  caavg.innerHTML = Number(calcAvg(cacontrol.value,caexam.value));
-  peavg.innerHTML = Number(calcAvg(pecontrol.value,peexam.value));
-  
-  
-  mplabavg.innerHTML = Number(calcAvg(mplabcontrol.value,mplabexam.value));
-  pelabavg.innerHTML = Number(pelab.value);
-  
-  
-  if(Number(pelab.value) < 0 || Number(pelab.value)>20){
-    invalid.style.opacity = '1';
-  }
-  else{
-    invalid.style.opacity = '0';
-  }
-  
-  s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText)+ Number(mplabavg.innerText * mplabcoeff.innerText));
-  
-  
-  if(Number(avg(s1sum,s1coeffs))<10){
-    s1average.style.color = 'red';
-  }
-  if(Number(avg(s1sum,s1coeffs))>=10){
-    s1average.style.color = 'green';
-  }
-  if(Number(avg(s1sum,s1coeffs))>20 || Number(avg(s1sum,s1coeffs))<=0){
-    s1average.style.color = 'black';
-  }
-  
-  
-  s1average.innerHTML = Number(avg(s1sum,s1coeffs));
-  
-  })
-  
-  mplabcontrol.addEventListener('input', function(){
-  ls2avg.innerHTML = Number(calcAvg(ls2control.value,ls2exam.value));
-  emavg.innerHTML = Number(calcAvg(emcontrol.value,emexam.value));
-  caavg.innerHTML = Number(calcAvg(cacontrol.value,caexam.value));
-  peavg.innerHTML = Number(calcAvg(pecontrol.value,peexam.value));
-  
-  
-  mplabavg.innerHTML = Number(calcAvg(mplabcontrol.value,mplabexam.value));
-  pelabavg.innerHTML = Number(pelab.value);
-  
-  
-  if(Number(calcAvg(mplabcontrol.value,mplabexam.value)) < 0 || Number(calcAvg(mplabcontrol.value,mplabexam.value))>20){
-    invalid.style.opacity = '1';
-  }
-  else{
-    invalid.style.opacity = '0';
-  }
-  
-  s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText)+ Number(mplabavg.innerText * mplabcoeff.innerText));
-  
-  
-  if(Number(avg(s1sum,s1coeffs))<10){
-    s1average.style.color = 'red';
-  }
-  if(Number(avg(s1sum,s1coeffs))>=10){
-    s1average.style.color = 'green';
-  }
-  if(Number(avg(s1sum,s1coeffs))>20 || Number(avg(s1sum,s1coeffs))<=0){
-    s1average.style.color = 'black';
-  }
-  
-  s1average.innerHTML = Number(avg(s1sum,s1coeffs));
-  
-  })
+  commexam.addEventListener('input', function(){
+    commavg.innerHTML = Number(commexam.value);
 
-  mplabexam.addEventListener('input', function(){
-    ls2avg.innerHTML = Number(calcAvg(ls2control.value,ls2exam.value));
-    emavg.innerHTML = Number(calcAvg(emcontrol.value,emexam.value));
-    caavg.innerHTML = Number(calcAvg(cacontrol.value,caexam.value));
-    peavg.innerHTML = Number(calcAvg(pecontrol.value,peexam.value));
-    mplabavg.innerHTML = Number(calcAvg(mplabcontrol.value,mplabexam.value));
-    pelabavg.innerHTML = Number(pelab.value);
-    
-    
-    if(Number(calcAvg(mplabcontrol.value,mplabexam.value)) < 0 || Number(calcAvg(mplabcontrol.value,mplabexam.value))>20){
+    s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
+
+    if(Number(commexam.value) < 0 || Number(commexam.value)>20){
       invalid.style.opacity = '1';
     }
     else{
       invalid.style.opacity = '0';
     }
-    
-    s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText)+ Number(mplabavg.innerText * mplabcoeff.innerText));
-    
+
+    if(Number(avg(s1sum,s1coeffs))<10){
+      s1average.style.color = 'red';
+    }
+    if(Number(avg(s1sum,s1coeffs))>=10){
+      s1average.style.color = 'green';
+    }
+    if(Number(avg(s1sum,s1coeffs))>20 || Number(avg(s1sum,s1coeffs))<=0){
+      s1average.style.color = 'black';
+    }
+
+    s1average.innerHTML = Number(avg(s1sum,s1coeffs));
+  })
+  
+  startupexam.addEventListener('input', function(){
+    startupavg.innerHTML = Number(startupexam.value);
+
+    s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
+
     
     if(Number(avg(s1sum,s1coeffs))<10){
       s1average.style.color = 'red';
@@ -574,12 +568,112 @@ window.addEventListener('scroll', function(){
     if(Number(avg(s1sum,s1coeffs))>20 || Number(avg(s1sum,s1coeffs))<=0){
       s1average.style.color = 'black';
     }
-    
+
+    if(Number(startupexam.value) < 0 || Number(startupexam.value)>20){
+      invalid.style.opacity = '1';
+    }
+    else{
+      invalid.style.opacity = '0';
+    }
+
     s1average.innerHTML = Number(avg(s1sum,s1coeffs));
-    
-    })
+  })
+
+  pelab.addEventListener('input', function(){
+  ls2avg.innerHTML = Number(calcAvg(ls2control.value,ls2exam.value));
+  emavg.innerHTML = Number(calcAvg(emcontrol.value,emexam.value));
+  caavg.innerHTML = Number(calcAvg(cacontrol.value,caexam.value));
+  peavg.innerHTML = Number(calcAvg(pecontrol.value,peexam.value));
   
   
+  roblabavg.innerHTML = Number(roblabcontrol.value);
+  pelabavg.innerHTML = Number(pelab.value);
+  
+  
+  if(Number(pelab.value) < 0 || Number(pelab.value)>20){
+    invalid.style.opacity = '1';
+  }
+  else{
+    invalid.style.opacity = '0';
+  }
+  
+s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
+  
+  
+  if(Number(avg(s1sum,s1coeffs))<10){
+    s1average.style.color = 'red';
+  }
+  if(Number(avg(s1sum,s1coeffs))>=10){
+    s1average.style.color = 'green';
+  }
+  if(Number(avg(s1sum,s1coeffs))>20 || Number(avg(s1sum,s1coeffs))<=0){
+    s1average.style.color = 'black';
+  }
+  
+  
+  s1average.innerHTML = Number(avg(s1sum,s1coeffs));
+  
+  })
+  
+  roblabcontrol.addEventListener('input', function(){
+  ls2avg.innerHTML = Number(calcAvg(ls2control.value,ls2exam.value));
+  emavg.innerHTML = Number(calcAvg(emcontrol.value,emexam.value));
+  caavg.innerHTML = Number(calcAvg(cacontrol.value,caexam.value));
+  peavg.innerHTML = Number(calcAvg(pecontrol.value,peexam.value));
+  
+  
+  roblabavg.innerHTML = Number(roblabcontrol.value);
+  pelabavg.innerHTML = Number(pelab.value);
+  
+  
+  if(Number(roblabcontrol.value) < 0 || Number(roblabcontrol.value)>20){
+    invalid.style.opacity = '1';
+  }
+  else{
+    invalid.style.opacity = '0';
+  }
+  
+s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
+  
+  
+  if(Number(avg(s1sum,s1coeffs))<10){
+    s1average.style.color = 'red';
+  }
+  if(Number(avg(s1sum,s1coeffs))>=10){
+    s1average.style.color = 'green';
+  }
+  if(Number(avg(s1sum,s1coeffs))>20 || Number(avg(s1sum,s1coeffs))<=0){
+    s1average.style.color = 'black';
+  }
+  
+  s1average.innerHTML = Number(avg(s1sum,s1coeffs));
+  
+  })
+  
+  netlab.addEventListener('input', function(){
+  netlabavg.innerHTML = Number(netlab.value);
+  s1sum = Number(Number(ls2avg.innerText * ls2coeff.innerText) + Number(emavg.innerText * emcoeff.innerText) + Number(caavg.innerText * cacoeff.innerText) + Number(peavg.innerText * pecoeff.innerText)  +  Number(pelabavg.innerText * pelabcoeff.innerText) + Number(robavg.innerText * robcoeff.innerText) + Number(roblabavg.innerText * roblabcoeff.innerText) + Number(netlabavg.innerText * netlabcoeff.innerText) + Number(startupavg.innerText * startupcoeff.innerText) + Number(commavg.innerText * commcoeff.innerText));
+
+  if(Number(netlab.value) < 0 || Number(netlab.value)>20){
+    invalid.style.opacity = '1';
+  }
+  else{
+    invalid.style.opacity = '0';
+  }
+
+  if(Number(avg(s1sum,s1coeffs))<10){
+    s1average.style.color = 'red';
+  }
+  if(Number(avg(s1sum,s1coeffs))>=10){
+    s1average.style.color = 'green';
+  }
+  if(Number(avg(s1sum,s1coeffs))>20 || Number(avg(s1sum,s1coeffs))<=0){
+    s1average.style.color = 'black';
+  }
+
+  s1average.innerHTML = Number(avg(s1sum,s1coeffs));
+
+  })
   
   
   
